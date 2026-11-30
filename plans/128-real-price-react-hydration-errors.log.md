@@ -545,3 +545,13 @@ Failed:    @zipath/db#build
 - Phase 1·2 미완료를 유지하고 기록 커밋 `93c9f4e`, `f8b6d56`을 보존했다. 월말·연말 경계가 기존 계획에서 구체화되지 않아 기존 clock 선례 기반 Phase 3을 추가했다. 실제 서버 시각과 통제한 브라우저 시각을 구분한다.
 - 사용 스킬: plan, ui-design(match mode), ponytail(full). 직접 탐색만 수행하고 Explore/하위 에이전트·제품 수정·실운영 검증·배포·push·rebase·Ready·merge·auto-merge·정리·외부 댓글은 실행하지 않았다.
 - 자체 검토: 최신 범위·기존 커밋/phase 보존, 정확한 파일/심볼/선례, phase당 4개 이하 파일, 완료 조건·실패 분기·실행 권한과 기록 분리를 확인했다. 이번 plan 완료는 운영 수용 완료를 뜻하지 않는다.
+
+## 2026-12-01 /code Phase 1 재검증 [P1] — 미합격
+
+- 실행 시각: 2026-11-30T17:19:12.978Z / 2026-12-01 02:19:12 KST.
+- `gh issue view 157 --json number,state`: CLOSED. `gh pr view {147,150,154}` 각각 MERGED, merge SHA는 plan과 일치. 명령 종료 코드 0.
+- 저장된 Vercel CLI 인증을 메모리에서만 읽어 `GET https://api.vercel.com/v13/deployments/zipath-web.vercel.app` 호출. HTTP 403, `{"code":"forbidden","message":"Not authorized","invalidToken":true}`. 인증값은 출력·기록하지 않음. `.vercel/project.json`도 현재 worktree에 없음.
+- GitHub 최신 deployment 3개는 모두 Preview. Production alias 연결 근거로 사용하지 않음. 배포 ID/production/READY/SHA와 수정 포함 여부는 미확인.
+- 필요한 외부 증거: 유효한 읽기 전용 Vercel 인증 또는 현재 alias와 deployment ID/URL/target/READY/commit SHA 연결을 보여 주는 배포 상세. 배포 workflow, 로그인 대기, 배포/승격은 실행하지 않음.
+- Phase 1 완료 표시 보류. 기존 P1 태그는 이번에도 수용 통과를 뜻하지 않음.
+- 범위는 plan·로그와 임시 검증뿐. 기존 hydration 구현·테스트를 재작성하지 않으므로 새 TDD 제품 수정 대상은 없음. 기존 계약 테스트를 RED/GREEN 판정에 재사용.
