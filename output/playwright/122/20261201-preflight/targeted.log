@@ -1,0 +1,11 @@
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm.
+
+> @zipath/web@0.1.0 test
+> jest --runInBand src/app/subscription/subscription-error.test.ts src/lib/__tests__/api.test.ts
+
+
+Test Suites: 2 passed, 2 total
+Tests:       26 passed, 26 total
+Snapshots:   0 total
+Time:        1.601 s
+Ran all test suites matching src/app/subscription/subscription-error.test.ts|src/lib/__tests__/api.test.ts.

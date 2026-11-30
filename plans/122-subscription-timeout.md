@@ -44,6 +44,8 @@
 
 ### Phase 2 (미완료): 운영 배포 식별 후 정상·지연·실패·복구 증거 기록
 
+- 2026-12-01 재확인: 운영 HTML·페이지 asset이 기존 복구 구현과 다르고 현재 alias source SHA도 미확인이다. **BLOCKED 유지**. 새 증거는 `output/playwright/122/20261201-preflight/`, 실행 결과는 옆 log와 검증 문서에 보존한다. 운영 담당의 배포 식별·구현 반영 확인 전에는 운영 계약을 반복하거나 완료 처리하지 않는다.
+
 - 의존: Phase 1. 파일: `docs/verification/122-subscription-timeout.md` 1개 + plan 완료 표기·옆 log. 한 관심사이며 약 45 turn 안에 검증→기록→커밋한다. 필요한 배포 증거가 없으면 그 이유를 기록하고 미완료로 유지한다.
 - 선례: 현재 검증 문서, 위 복구 spec의 `capture`/`expectSuccess`, workflow의 SHA 기록 형식. 제품 코드는 읽기 참고만 한다.
 

@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-11-30T17:19:18.778231+00:00",
+  "url": "https://zipath-web.vercel.app/subscription",
+  "status": 200,
+  "headers": {
+    "Accept-Ranges": "bytes",
+    "Access-Control-Allow-Origin": "*",
+    "Age": "0",
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Content-Disposition": "inline",
+    "Content-Length": "7044",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Mon, 30 Nov 2026 17:19:18 GMT",
+    "Etag": "\"fcfff5729fd0fe1ef6790c7defba8508\"",
+    "Server": "Vercel",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+    "Vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch",
+    "X-Matched-Path": "/subscription",
+    "X-Vercel-Cache": "PRERENDER",
+    "X-Vercel-Id": "icn1::z6r9f-1796059158077-126a6d32da1a",
+    "Connection": "close"
+  },
+  "legalNotice": false,
+  "savingsInput": false,
+  "assets": [
+    {
+      "path": "/_next/static/chunks/app/subscription/page-5fce9b6a350a046a.js",
+      "sha256": "cd6792b1327a496e5ab1948a44d3551c80128d61ed9c2279f197f4f3b6d3fe47",
+      "timeoutMs": false,
+      "savingsMonths": false,
+      "coldStartHint": false,
+      "simulateCall": [
+        "d:!1,isFirstHome:!1}),[t,d]=(0,a.useState)(null),[i,c]=(0,a.useState)(!1),[o,m]=(0,a.useState)(null),u=async s=>{s.preventDefault(),c(!0),m(null),d(null);try{let s=await (0,l.a8)(\"/subscription/simulate\",{method:\"POST\",body:JSON.stringify({age:Number(e.age),income:Number(e.income),homelessMonths:Number(e.homelessMonths),dependents:e.dependents?Number(e.dependents):0,isMarried:e.isMarried,isFirstHome:e.isFirstHome})});d(s)}catch(e){e instanceof l.MS?m(e.message):m(\"서버에 연결할 수 없습니다. 잠시 후 다시 시도해주세요.\")}finally{c(!1)}};return(0,r.jsxs)(\"div\",{className:\"min-h-screen\",children:[(0,r.jsx)(\"header\",{clas"
+      ]
+    }
+  ]
+}
