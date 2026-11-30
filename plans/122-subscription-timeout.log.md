@@ -74,3 +74,13 @@
 
 - develop의 과거 완료 플랜 정리와 이번 별도 운영 재검증 기록을 구분했다. 현재 플랜과 이 실행 증적은 운영 수용 조건이 미완료이므로 보존한다. 과거 완료 플랜의 범위나 완료 상태를 현재 플랜에 합치지 않는다.
 - 2026-11-14 asset 대조 및 로컬 검증 기록을 그대로 보존한다. Phase 1 완료·Phase 2 BLOCKED와 배포/secret/workflow 변경 금지를 유지하며, 이번 문서 병합으로 운영 검증을 통과 처리하지 않는다.
+
+## 2026-12-01 /plan 재검토 완료
+
+- 최신 #122 본문·댓글(12월 1일 포함), 회의록의 #122 지침, #157 CLOSED·#162 MERGED·Hold #155 OPEN Draft를 읽기 전용으로 확인했다. 현재 브랜치에 열린 PR은 없다.
+- 기존 plan의 실행성 문장을 이 기록으로 분리한다: 이전 /code는 6개 테스트를 8개로 보강하고 GREEN을 확보했다. 기존 Phase 2 기록 커밋 8f45968/0884b07/3c10504/6c2fd5f 및 실패 증적은 보존한다. 기존 문서에서 과거 완료 플랜 E2A91C4F와 현재 운영 플랜 12878C82를 구별한 결정을 유지한다.
+- 사용자 remote-not-synced 피드백의 특정 원인을 확인하기 위해 376d743의 stat과 기존 log의 rebase 항목, 검증 문서의 Phase 1 완료·Phase 2 BLOCKED 부분만 조회했다. 전체 log를 기본 입력으로 읽지 않았다.
+- 최초 fetch는 FETCH_HEAD 쓰기 권한 때문에 실패했다. 승인된 git fetch 재실행은 성공했다. 조회 결과 HEAD=origin/122-subscription-timeout=4197dfc6805b5216d882e367a59ae06fe256dc3b, origin/develop=406af1bf220ccbc5e5e1aea71b1344b3330f53ea. develop 조상 검사 exit 0, develop..HEAD는 4197dfc 하나. page/error/api/복구 spec diff는 없다.
+- 따라서 과거 376d743 replay/rebase를 반복하지 않는다. 현재는 재정렬 불필요하며 향후 base가 전진하면 merge 경로로 원격 작업·미완료 plan/log를 보존하도록 후속 조건을 plan에 반영했다. 이번 호출에서 merge/rebase/push/PR 변경은 하지 않는다.
+- Phase 1 완료·Phase 2 미완료 보존. 운영 배포 확인 후에만 실흐름 검증한다. local/origin 일치는 확인했으나 열린 Draft가 없어 원격 착지 전체 후조건은 미충족이다. 후속 commit-mr가 Draft 생성/갱신 뒤 세 SHA와 Draft 상태를 확인해야 한다.
+- plan 전체를 중복 없이 재작성하고 자체 검토 2회 완료. 제품 테스트·운영 브라우저 검증은 이번 문서 단계에서 실행하지 않았다. 이번 plan과 옆 log만 명시적으로 git add -f하여 plan 커밋으로 보존한다.
