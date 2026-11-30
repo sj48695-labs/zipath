@@ -4,7 +4,7 @@
 - 출처: [이슈 본문·댓글](https://github.com/sj48695-labs/zipath/issues/128), [12/1 PM 지침](https://github.com/sj48695-labs/zipath/issues/128#issuecomment-7284910724), 이번 사용자 지침.
 - 판정: #157은 CLOSED이고 PR #147·#150은 MERGED다. 잔여 범위는 Production 배포 식별 후 직접 접근·새로고침·월 초기값 경계 검증이다. 과거 7건 재현과 제공된 12/1 audit의 favicon 404만 관측된 결과를 혼용하지 않는다.
 - PR 상태 정정: #154도 2026-11-13 MERGED(`406af1bf220ccbc5e5e1aea71b1344b3330f53ea`)다. 기존 plan의 OPEN/Draft 전제를 제거한다. 현재 worktree·브랜치는 재사용하며 새 PR 생성이나 기존 PR 변경을 하지 않는다. 후속 파이프라인이 PR을 마련하면 Draft를 유지한다.
-- 상태: **이번 /code 검증 진행 중. Phase 1 배포 인증 제약으로 미완료, Phase 2·3 재검증 예정.** `[P1]`·`[P2]` 기록 커밋은 시도 보존이며 수용 조건 통과가 아니다.
+- 상태: **이번 /code 검증 진행 중. Phase 1 배포 인증 제약으로 미완료, Phase 2 자연 시각 8회 불합격, Phase 3 검증 진행 중.** `[P1]`·`[P2]` 기록 커밋은 시도 보존이며 수용 조건 통과가 아니다.
 - 실행 기록: [128-real-price-react-hydration-errors.log.md](./128-real-price-react-hydration-errors.log.md). 기본 입력에서 제외하며 필요한 증적의 절만 읽는다.
 
 ## 사용자와 기대 동작
