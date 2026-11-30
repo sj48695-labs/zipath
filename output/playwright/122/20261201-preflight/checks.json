@@ -1,0 +1,32 @@
+{
+  "targeted": {
+    "command": "npm test -w @zipath/web -- --runInBand src/app/subscription/subscription-error.test.ts src/lib/__tests__/api.test.ts",
+    "result": "PASS: 2 suites / 26 tests",
+    "log": "targeted.log"
+  },
+  "web": {
+    "command": "npm test -w @zipath/web -- --runInBand",
+    "result": "PASS: 11 suites / 51 tests",
+    "log": "web.log"
+  },
+  "lint": {
+    "command": "npx turbo lint",
+    "result": "PASS: 5 successful tasks, 5 cached",
+    "log": "lint.log"
+  },
+  "build": {
+    "command": "npx turbo build",
+    "result": "PASS: 3 successful tasks, 3 cached",
+    "log": "build.log"
+  },
+  "api-original": {
+    "command": "npm test -w @zipath/api -- --runInBand",
+    "result": "INTERRUPTED: no suite result before interruption; parent runner exit 130",
+    "log": "api.log"
+  },
+  "api": {
+    "command": "npm test -w @zipath/api -- --watchman=false",
+    "exitCode": 0,
+    "log": "api-no-watchman.log"
+  }
+}

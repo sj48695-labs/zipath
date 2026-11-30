@@ -114,3 +114,42 @@ mock 없이 실제 요청을 한 번 보냈다. `POST https://zipath-api.onrende
 원본 명령/결과/attachment 목록과 임시 실행 config는 `output/playwright/122/current-verification/`에 보존했다. 초기 dev EMFILE 및 sandbox Chromium SIGABRT는 빌드 서버와 sandbox 밖 Chromium으로 해결했다. 실패한 준비 검사를 제품 GREEN으로 간주하지 않았다. 실제 45초를 단축하지 않았으며 desktop/mobile 모두 요청 취소·오류 제거·버튼 복구·동일 payload 재시도 성공을 확인했다.
 
 운영 담당 후속 조건: #157 후속으로 현재 production alias의 deployment ID/URL/source SHA를 확보하고, 청약통장·필수 고지·page/error/api 구현이 포함된 배포를 확인해야 한다. 이후 운영 두 viewport 복구 계약과 mock 없는 API 성공을 다시 확인해야 Phase 2 및 #122 수용 조건을 완료할 수 있다. 이번 실행에서는 배포/secret/workflow 변경, push/PR 변경, Hold #155 재사용, 형제 이슈 변경, 작업트리/브랜치 정리를 하지 않았다.
+
+
+## 2026-11-14 01:30 KST 운영 preflight 및 배포 asset 대조
+
+**Phase 1 완료 유지 / Phase 2 BLOCKED: 운영 배포 SHA 확인/복구 필요.** 이번에는 동일한 운영 E2E 실패나 장시간 실제 요청을 반복하는 대신 현재 alias가 제공하는 HTML과 청약 페이지 JavaScript를 읽기 전용으로 대조했다. 제품 코드와 TDD 계약은 기존 완료 커밋을 유지한다.
+
+- 검증 소스 `40c1846a20533f6393143efe79f5d1a0e8e6a17a`, 조회한 develop `406af1bf220ccbc5e5e1aea71b1344b3330f53ea`.
+- `2026-11-13T16:30:28.860588+00:00` (11월 14일 01:30:28 KST), `https://zipath-web.vercel.app/subscription` HTTP 200. HTML에 청약통장 placeholder와 정확한 필수 고지가 없다.
+- HTML이 참조하는 `/app/subscription/page-5fce9b6a350a046a.js`의 SHA-256은 `cd6792b1327a496e5ab1948a44d3551c80128d61ed9c2279f197f4f3b6d3fe47`. 이것은 asset 무결성 식별자이며 Git source SHA가 아니다.
+- 해당 asset의 실제 simulate 호출 부분에는 `method`와 `body`만 있고 로컬의 `timeoutMs: REQUEST_TIMEOUT_MS` 옵션이 없다. `savingsMonths`와 10초 안내 문자열도 없다. **현재 운영 asset이 로컬 복구 구현과 다르다는 근거**이며, minified 문자열 부재만으로 공통 라이브러리 전체의 기능이나 배포 SHA를 확정하지 않는다. `다시 시도` 문자열 자체는 존재하므로 재시도 문구 전체가 없다고 판정하지 않는다.
+- GitHub 최신 Production deployment ID `4588149208`, source `e42afda31ec08f5969f9796315232ec92f1b9cd9`, 상태 `inactive`, URL `https://zipath-fp76nizas-sj48695s-projects.vercel.app`. 현재 alias와의 관계는 여전히 미확인이다. 실패했던 Vercel token 조회와 workflow dispatch는 수행하지 않았다.
+- 원본 HTTP/asset 관찰, 호출 부분, 헤더, SHA 조회 결과: `output/playwright/122/20261114-preflight/asset-evidence.json`. 헤더/캐시 나이는 배포 source SHA의 증거로 사용하지 않는다.
+- **P1:** 현재 alias의 복구 코드·청약통장·필수 고지 배포 확인이 필요하다. 로컬 `SiteHeader.tsx`에는 `참고용이며 법적 효력 없음`이 이미 있다. 문구를 중복 추가해 운영 배포 문제를 해결한 것으로 기록하지 않는다.
+- **P0/P2:** 이번에는 브라우저 실흐름을 재실행하지 않아 새 판정 없음. 이전 실패 증거를 유지한다. **Skip:** 새 디자인·API/DB 변경·형제 #128/#158·Hold #155 재사용.
+
+운영 preflight 실패에 따라 mock 계약 8개와 실제 요청을 다시 보내지 않았다. 이번 증거는 HTTP/asset 관찰이며 새 desktop/mobile screenshot, 10초/45초 브라우저 검증, 실제 API 성공을 의미하지 않는다. Phase 2 수용 조건은 계속 미완료다. 운영 담당이 현재 alias의 deployment ID/URL/source SHA와 복구 구현 포함을 확인한 뒤 두 viewport 계약과 mock 없는 실제 성공을 검증해야 한다. 배포/secret 변경은 이번 plan의 승인 범위에 포함되지 않는다.
+
+
+이번 호출 최종 검증: API 20 suites/217 tests, web 11 suites/51 tests, E2E/web/API `tsc --noEmit` 모두 exit 0. `npx turbo lint` 5 tasks, `npx turbo build` 3 tasks 모두 exit 0 (Turbo cache). `git diff --check` 통과. 실행 원본 로그와 명령/종료 코드는 `output/playwright/122/20261114-preflight/{api,web,lint,build}.log` 및 `checks.json`에 보존한다. 운영 브라우저 계약/실제 API는 이번 호출에서 미실행이며 이 로컬 검증으로 대체하지 않는다.
+
+
+## 2026-12-01 02:19 KST 운영 preflight 재확인
+
+**Phase 1 완료 유지 / Phase 2 BLOCKED: 운영 배포 SHA 확인/복구 필요.** 이번 승인된 `/code 122`에서는 미완료 Phase 2의 배포 preflight를 수행했다. 제품 코드와 복구 spec은 원격 develop과 동일하므로 기존 TDD 구현을 재작성하지 않았다.
+
+- 검증 소스: `595932f6b5a80bd9ac4bf70e89ddc747b96f5aec`. `git ls-remote`로 원격 develop=`406af1bf220ccbc5e5e1aea71b1344b3330f53ea`, 이슈 브랜치=`4197dfc6805b5216d882e367a59ae06fe256dc3b`를 확인했다. fetch는 sandbox의 FETCH_HEAD 쓰기 제한으로 실패하여 원격 ref를 읽기 전용 조회했다. rebase나 브랜치 전환은 하지 않았다.
+- 조회 시각: `2026-11-30T17:19:18.778231+00:00` (12월 1일 02:19:18 KST). 운영 `/subscription` HTTP 200. HTML에는 정확한 필수 고지와 청약통장 입력이 없다.
+- HTML 참조 asset: `/_next/static/chunks/app/subscription/page-5fce9b6a350a046a.js`, SHA-256=`cd6792b1327a496e5ab1948a44d3551c80128d61ed9c2279f197f4f3b6d3fe47`. 이전 관측과 동일하지만 이번 요청으로 새로 수집했다. 실제 simulate 호출 옵션은 method/body뿐이며 `timeoutMs`, `savingsMonths`, 10초 안내가 확인되지 않는다. 이 asset 해시는 Git source SHA가 아니다.
+- GitHub 최신 Production deployment=`4588149208`, source=`e42afda31ec08f5969f9796315232ec92f1b9cd9`, 상태=`inactive`, URL=`https://zipath-fp76nizas-sj48695s-projects.vercel.app`. 현재 production alias의 source SHA·deployment ID는 확인되지 않았다. 실패했던 Vercel token 조회나 workflow 실행을 반복하지 않았다.
+- 로컬 UI에는 `SiteHeader.tsx`의 **참고용이며 법적 효력 없음** 고지가 이미 있고, page의 10초 안내·45초 timeout·finally 버튼 복구·동일 payload 재시도가 유지된다. 운영 배포 문제를 코드 중복 추가로 처리하지 않았다.
+- **P1:** 현재 alias에 복구 구현과 법적 고지 반영 확인 필요. **P0/P2:** 이번 브라우저 실흐름 미실행으로 새 판정 없음. **Skip:** 새 디자인·API/DB/CI·의존성·형제 이슈 변경. Hold PR #155는 수정하지 않았다.
+
+preflight 실패로 계획의 중단 조건을 적용했다. 운영 8개 계약·mock 없는 실제 API·desktop/390px screenshot·버튼 복구 성공은 이번에 검증하지 않았으며, 과거 로컬 GREEN으로 운영 성공을 대체하지 않는다. 운영 담당이 현재 alias의 deployment URL/source SHA와 복구 구현 반영을 확인한 뒤 계획의 8개 계약 및 두 viewport 실제 성공을 검증해야 한다. 배포·secret·workflow 변경은 수행하지 않았다.
+
+이번 실행 증거: `output/playwright/122/20261201-preflight/asset-evidence.json`, `source-evidence.json`, `subscription.html`, `subscription-page.js`, `checks.json`, `typechecks.json`, 각 검사 로그. 원본 응답·명령·실패 기록을 보존한다.
+
+검증: targeted 2 suites/26 tests, web 전체 11 suites/51 tests PASS. web/API/E2E `tsc --noEmit --incremental false` 모두 exit 0. `npx turbo lint` 5/5, `npx turbo build` 3/3 성공(모두 Turbo cache). API 결과는 아래 최종 기록을 따른다. 문서·증거만 변경했으므로 새 RED/GREEN 구현 사이클은 필요하지 않으며 기존 Phase 1 완료 근거를 유지한다.
+
+최종 결과: `npm test -w @zipath/api -- --watchman=false` PASS: 20 suites / 217 tests, exit 0. 초기 실행 중단을 PASS로 바꾸지 않고 별도 로그에 보존했다. `git diff --check`와 preflight JSON·원격 소스 대조의 일관성 assert도 통과했다. Phase 2는 운영 SHA·복구 배포·실제 성공 증거 부족으로 계속 미완료다. 체크포인트는 `#122 [P2]` 문서/증거 커밋이며 제품 변경·push·PR 변경·worktree/브랜치 정리는 수행하지 않았다.

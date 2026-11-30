@@ -1,0 +1,61 @@
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm.
+
+> @zipath/api@0.1.0 test
+> jest --config jest.config.js --runInBand --watchman=false
+
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공공분양 공고 동기화 시작...
+[Nest] 68789  - 12/01/2026, 2:21:23 AM   ERROR [AnnouncementService] DATA_GO_KR_API_KEY 미설정
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공공분양 공고 동기화 시작...
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공고 동기화 완료: 1건 (신규+갱신)
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공공분양 공고 동기화 시작...
+[Nest] 68789  - 12/01/2026, 2:21:23 AM    WARN [AnnouncementService] 동기화할 공고 데이터 없음
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공공분양 공고 동기화 시작...
+[Nest] 68789  - 12/01/2026, 2:21:23 AM    WARN [AnnouncementService] 동기화할 공고 데이터 없음
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공공분양 공고 동기화 시작...
+[Nest] 68789  - 12/01/2026, 2:21:23 AM   ERROR [AnnouncementService] API 응답 오류: 500 | url=https://apis.data.go.kr/B552555/lttotPblancList/getAPTLttotPblancList | body=internal error
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공공분양 공고 동기화 시작...
+[Nest] 68789  - 12/01/2026, 2:21:23 AM   ERROR [AnnouncementService] DATA_GO_KR_API_KEY 미설정
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공공분양 공고 동기화 시작...
+[Nest] 68789  - 12/01/2026, 2:21:23 AM   ERROR [AnnouncementService] DATA_GO_KR_API_KEY 미설정
+[Nest] 68789  - 12/01/2026, 2:21:23 AM     LOG [AnnouncementService] 공공분양 공고 동기화 시작...
+[Nest] 68789  - 12/01/2026, 2:21:23 AM   ERROR [AnnouncementService] API 응답 오류: 502 | url=https://apis.data.go.kr/B552555/lttotPblancList/getAPTLttotPblancList | body=Bad Gateway
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202603
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] DATA_GO_KR_API_KEY is not configured
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] API responded with status 500 | url=https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev | body=Internal Server Error
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] API fetch failed: Network error
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202603
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202603
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202603
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202603
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202603
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202601
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202602
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202603
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202603, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] DATA_GO_KR_API_KEY is not configured
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache hit: 11680/202601
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202602, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] DATA_GO_KR_API_KEY is not configured
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202511, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] DATA_GO_KR_API_KEY is not configured
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202512, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] DATA_GO_KR_API_KEY is not configured
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202601, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] DATA_GO_KR_API_KEY is not configured
+[Nest] 68789  - 12/01/2026, 2:21:48 AM     LOG [RealPriceService] Cache miss: 11680/202602, fetching from API
+[Nest] 68789  - 12/01/2026, 2:21:48 AM   ERROR [RealPriceService] DATA_GO_KR_API_KEY is not configured
+[Nest] 68789  - 12/01/2026, 2:22:02 AM   ERROR [PaymentService] 결제 확인 오류: 토스페이먼츠 결제 확인 실패
+
+Test Suites: 20 passed, 20 total
+Tests:       217 passed, 217 total
+Snapshots:   0 total
+Time:        116.064 s
+Ran all test suites.

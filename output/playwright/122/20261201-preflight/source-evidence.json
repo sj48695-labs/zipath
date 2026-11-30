@@ -1,0 +1,15 @@
+{
+  "verificationHead": "595932f6b5a80bd9ac4bf70e89ddc747b96f5aec",
+  "remoteHeads": "4197dfc6805b5216d882e367a59ae06fe256dc3b\trefs/heads/122-subscription-timeout\n406af1bf220ccbc5e5e1aea71b1344b3330f53ea\trefs/heads/develop",
+  "productDiffFromDevelop": "",
+  "latestGithubProduction": {
+    "created_at": "2026-05-05T21:11:10Z",
+    "id": 4588149208,
+    "sha": "e42afda31ec08f5969f9796315232ec92f1b9cd9"
+  },
+  "latestGithubProductionStatus": {
+    "created_at": "2026-05-05T21:13:47Z",
+    "environment_url": "https://zipath-fp76nizas-sj48695s-projects.vercel.app",
+    "state": "inactive"
+  }
+}

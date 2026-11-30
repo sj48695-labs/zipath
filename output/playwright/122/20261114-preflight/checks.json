@@ -1,0 +1,43 @@
+{
+  "api": {
+    "command": "npm test -w @zipath/api -- --runInBand",
+    "exit_code": 0,
+    "suites": 20,
+    "tests": 217
+  },
+  "web": {
+    "command": "npm test -w @zipath/web -- --runInBand",
+    "exit_code": 0,
+    "suites": 11,
+    "tests": 51
+  },
+  "lint": {
+    "command": "npx turbo lint",
+    "exit_code": 0,
+    "tasks": 5,
+    "cached": true
+  },
+  "build": {
+    "command": "npx turbo build",
+    "exit_code": 0,
+    "tasks": 3,
+    "cached": true
+  },
+  "typechecks": [
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p apps/web-e2e/tsconfig.json",
+      "exit_code": 0
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p apps/web/tsconfig.json",
+      "exit_code": 0
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p apps/api/tsconfig.json",
+      "exit_code": 0
+    }
+  ],
+  "production_browser_contract": "not run: preflight failed",
+  "actual_production_api": "not run in this invocation",
+  "phase_2": "incomplete"
+}

@@ -1,0 +1,38 @@
+{
+  "web": {
+    "command": [
+      "npx",
+      "tsc",
+      "--noEmit",
+      "--incremental",
+      "false",
+      "-p",
+      "apps/web/tsconfig.json"
+    ],
+    "exitCode": 0
+  },
+  "api": {
+    "command": [
+      "npx",
+      "tsc",
+      "--noEmit",
+      "--incremental",
+      "false",
+      "-p",
+      "apps/api/tsconfig.json"
+    ],
+    "exitCode": 0
+  },
+  "web-e2e": {
+    "command": [
+      "npx",
+      "tsc",
+      "--noEmit",
+      "--incremental",
+      "false",
+      "-p",
+      "apps/web-e2e/tsconfig.json"
+    ],
+    "exitCode": 0
+  }
+}
