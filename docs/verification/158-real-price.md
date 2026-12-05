@@ -1,5 +1,26 @@
 # #158 실거래가 검증 기록
 
+## 코드 리뷰: 결과 안내 지연의 통과 오판 수정 (2026-12-06 KST)
+
+- 기준: `32d6255f76073c447ee4cdae751cf47973be1101`, `origin/develop...HEAD`. 플랜에 `## Spec`/S#가 없어 아래 번호는 이슈 수용 조건 순서다. 조회는 읽기 전용이며 기존 다중 사용자 서비스의 제품·데이터 계약은 변경하지 않았다.
+- **P2 Improving / 검증 코드:** production spec의 45초 측정은 버튼 복구만 확인한다. 기존 모의 페이지에서 버튼을 100ms에 복구하고 empty 안내를 47초에 표시하자 desktop 1280×900 / mobile 390×844 모두 통과했다(2 passed, exit 0, 48.0초). 결과 안내가 제한시간을 넘겨도 통과하는 재현 결함이다.
+- 최소 수정: 기존 MutationObserver의 종료 조건에 오류 안내·empty 안내·거래 행 존재를 추가했다. 안내의 실제 요소를 검사해 스크립트 안의 문구를 결과로 세지 않는다. 기존 45,000ms assertion·48초 관찰 여유·요청/재시도 기록을 유지했다.
+- 회귀 재현: 기존 `output/playwright/158-review-contract-check.ts`에 선택적인 조기 버튼 복구만 추가했다. 위 재현 절차에 `REVIEW_EARLY_RECOVERY_MS=100`을 지정하면 47초 결과 지연으로 두 테스트가 실패해야 한다. `REVIEW_RESPONSE_DELAY_MS=100`은 두 테스트 통과, 추가로 `REVIEW_FIRST_ERROR=1`이면 HTTP 오류→동일 URL empty 재시도가 두 테스트 통과해야 한다. 모두 페이지/API를 모의 응답으로 대체하며 실제 운영 성공 증거가 아니다.
+- 최종 지연 검사: 조기 버튼 복구·47초 응답은 두 viewport 모두 45,000ms assertion에서 실패했다(2 failed, exit 1, 약 47,011ms). 이는 모의 지연을 검출한 기대 실패이며 운영 장애의 새 증거가 아니다.
+- 최종 정상 검사: 100ms 응답 2 passed(exit 0, 1.1초), HTTP 오류→동일 URL 재시도 2 passed(exit 0, 1.4초). E2E 범위 `npx tsc --noEmit -p apps/web-e2e/tsconfig.json` 및 `git diff --check` 통과. 전체 테스트·빌드·기존 네 상태 10건은 변경하지 않아 반복하지 않았다.
+- 환경: 기본 Chromium revision 1223 대신 설치된 headless shell 1248을 임시 설정의 `launchOptions.executablePath`로 지정했다. sandbox MachPort 거부 이후 승인된 sandbox 밖 실행을 사용했다. 임시 설정·테스트 복사본은 검사 후 제거하며 저장소 설정은 바꾸지 않는다. 로그는 `/tmp/158-review-{early-red,early-green,terminal,terminal-fast,terminal-retry}.log`, 실패 캡처는 `/tmp/158-review-terminal/`에 있다. 최초 수정은 모의 스크립트 문자열도 결과로 세어 2 passed였으며, 최종 수정 검증과 구분한다.
+- 운영 진입 확인: 이번 읽기 전용 GitHub Production 조회도 deployment `4588149208`, SHA `e42afda31ec08f5969f9796315232ec92f1b9cd9`, 생성 `2026-05-05T21:11:10Z`, 최신 status `inactive`였다. 현재 alias와 연결된 배포 SHA·시각·제품 수정 포함 여부를 증명하지 못했다. 플랜에 따라 같은 pending 실조회를 반복하거나 배포·승격하지 않았다.
+
+수용 조건 대조(운영과 모의 검사 구분):
+
+- S1: 미충족(운영) — `real-price-status.spec.ts`의 success/empty 검사는 기존 P4에서 통과했지만, 확인된 운영 배포의 실제 조회 종료 증거는 없다.
+- S2: 미충족(운영) — `real-price-timeout.spec.ts`의 45초 경계·버튼 복구·재시도는 기존 P4에서 통과했다. 이번에는 production spec의 결과 지연 누락만 수정했으며 실제 운영 종료는 미확인이다.
+- S3: 미충족(운영) — status/timeout spec에서 서로 다른 empty·timeout 메시지를 검사한 기존 로컬 증거는 있으나, 현재 운영 배포에서는 미확인이다.
+- S4: 미충족(운영) — 기존 390px 상태·CTA 검사는 로컬 통과 기록이 있다. 이번 모의 페이지는 검사 코드 검증이며 제품 화면의 운영 시각 검증을 대신하지 않는다.
+- S5: 충족(검증 코드) — `real-price-status.spec.ts`·`real-price-timeout.spec.ts`의 네 상태 10건 및 기존 P4 통과 기록을 보존했다. production spec의 시간 검사 회귀도 두 화면 크기에서 검증한다.
+
+검증 코드 수정과 별개로 P5/P8 운영 수용은 미완료다. 전체 수용 pass·Ready·배포·병합을 승인하지 않는다. telemetry·신규 차트·직전 월 추천·제품 timeout 재구현·새 디자인은 제외했다.
+
 실행일: 2026-11-11 KST. **운영 수용 미완료.** 검증 코드를 추가했지만 운영 상태 UI 통과 또는 API 성공을 확인했다고 보고하지 않는다.
 
 ## 대상과 소스

@@ -15,6 +15,10 @@ test.beforeEach(async ({ page }) => {
           const button = document.querySelector('#search');
           button.disabled = true;
           button.textContent = '조회 중...';
+          if (${Boolean(process.env.REVIEW_EARLY_RECOVERY_MS)}) setTimeout(() => {
+            button.disabled = false;
+            button.textContent = '조회';
+          }, ${Number(process.env.REVIEW_EARLY_RECOVERY_MS ?? 0)});
           const response = await fetch('/api/real-price?LAWD_CD=11680&DEAL_YMD=202611&numOfRows=50');
           button.disabled = false;
           button.textContent = '조회';

@@ -94,6 +94,15 @@
 - **검증/커밋:** spec 변경 시 `npx tsc --noEmit -p apps/web-e2e/tsconfig.json`과 관련 회귀 검사만 추가한다. 문서만 변경하면 `git diff --check`. 전역 config·새 spec/helper·전체 API 테스트를 추가하지 않는다. 커밋: `test(web): #158 [P8] 확인한 운영 배포의 조회 상태 검증`.
 - **완료:** 아래 수용 표에 실제 운영/운영 페이지 응답 mock/기존 로컬 mock/미관찰을 구분해 증거를 채운다. 배포 미확인·환경 실패·운영 pending·계약 위반이 남으면 P5/P8 미완료를 유지한다. mock GREEN만으로 운영 수용을 닫지 않는다.
 
+### 리뷰 보완 [P9, 완료]: 결과 안내까지 45초 측정
+
+- 재현 결함: 버튼을 100ms에 복구하고 empty를 47초에 표시하는 모의 페이지가 production spec에서 두 viewport 모두 통과한다. 버튼 복구만으로 측정을 종료해 결과 안내 지연을 누락한다.
+- 범위·호출 경로: `real-price-production.spec.ts`의 MutationObserver·`recovery-duration`, 이를 import하는 기존 `output/playwright/158-review-contract-check.ts`, 이 plan 및 검증 보고서만 수정한다. 제품·공유 API·기존 네 상태 검사는 변경하지 않는다.
+- 최소 수정: 기존 측정 종료 조건에 alert/empty/거래 행 존재를 추가한다. 45,000ms assertion과 48초 관찰 한도는 유지한다.
+- 회귀 검사: 기존 재현 소스의 `REVIEW_EARLY_RECOVERY_MS=100`으로 47초 지연을 실패 처리하는지 확인하고, 100ms 정상 및 HTTP 오류 후 동일 URL 재시도의 두 viewport 통과를 확인한다. 상세 실행·결과는 검증 보고서의 이번 리뷰 절에 남긴다.
+- 결과: 수정 전 지연 2건 통과 → 최종 수정 후 45초 assertion에서 2건 기대 실패. 정상 2건·HTTP 오류 후 재시도 2건 통과, E2E 타입 검사·diff 검사 통과.
+- 이 검증은 모의 페이지의 검사 코드 회귀 검증이다. P5/P8 운영 수용과 배포 진입 조건은 미완료로 유지한다.
+
 ## 수용 조건과 미완료 조건
 
 | 조건 | 필요한 증거 |
