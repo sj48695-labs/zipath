@@ -153,3 +153,22 @@ preflight 실패로 계획의 중단 조건을 적용했다. 운영 8개 계약�
 검증: targeted 2 suites/26 tests, web 전체 11 suites/51 tests PASS. web/API/E2E `tsc --noEmit --incremental false` 모두 exit 0. `npx turbo lint` 5/5, `npx turbo build` 3/3 성공(모두 Turbo cache). API 결과는 아래 최종 기록을 따른다. 문서·증거만 변경했으므로 새 RED/GREEN 구현 사이클은 필요하지 않으며 기존 Phase 1 완료 근거를 유지한다.
 
 최종 결과: `npm test -w @zipath/api -- --watchman=false` PASS: 20 suites / 217 tests, exit 0. 초기 실행 중단을 PASS로 바꾸지 않고 별도 로그에 보존했다. `git diff --check`와 preflight JSON·원격 소스 대조의 일관성 assert도 통과했다. Phase 2는 운영 SHA·복구 배포·실제 성공 증거 부족으로 계속 미완료다. 체크포인트는 `#122 [P2]` 문서/증거 커밋이며 제품 변경·push·PR 변경·worktree/브랜치 정리는 수행하지 않았다.
+
+
+## 2026-12-06 02:53 KST 운영 preflight
+
+**Phase 1 완료 유지 / Phase 2 BLOCKED: 운영 배포 SHA 확인/복구 필요.** 승인된 `/code 122`에서 현재 배포를 새로 조회했다. 시작 시 staged/unstaged 잔여는 없었다. 기존 구현과 증거를 보존했고 제품 코드·복구 spec은 수정하지 않았다.
+
+- 검증 소스 HEAD: `d747fdee2c23f84f0258cd001cccb0e3ee61d6ae`. 원격 develop: `182d7c847e9e8be64588c473fff3d70d98e49d17`.
+- `https://zipath-web.vercel.app/subscription`은 HTTP 200. HTML에 `참고용이며 법적 효력 없음` 고지가 확인되지 않았다. HTML 참조 청약 asset은 `/_next/static/chunks/app/subscription/page-5fce9b6a350a046a.js`, SHA-256 `cd6792b1327a496e5ab1948a44d3551c80128d61ed9c2279f197f4f3b6d3fe47`이다. 실제 simulate 호출은 method/body만 전달하며 `timeoutMs` 및 `savingsMonths`가 없다. asset 해시는 Git source SHA가 아니다.
+- GitHub 최신 Production deployment는 ID `4588149208`, SHA `e42afda31ec08f5969f9796315232ec92f1b9cd9`, 상태 `inactive`, URL `https://zipath-fp76nizas-sj48695s-projects.vercel.app`. 현재 alias의 deployment ID/source SHA 증거로 사용하지 않는다. 실패했던 Vercel token 조회·workflow dispatch·배포·secret 변경을 수행하지 않았다.
+- 로컬 `SiteHeader.tsx`에는 필수 고지가 있고 `SubscriptionPage`에서 사용한다. 10초 안내·45초 timeout·finally 버튼 복구·동일 payload 재시도 구현도 있다. 운영 반영 문제를 제품 코드 중복 추가로 처리하지 않았다.
+- **P1:** 운영 복구 구현·청약통장 필드·법적 고지 반영 확인이 필요하다. **P0/P2:** 이번 브라우저 실흐름 미실행으로 새 판정 없음. **Skip:** 새 스타일·API/DB/CI·의존성·형제 #128/#158·Hold #155 변경.
+
+계획의 preflight 중단 조건에 따라 운영 mock 계약 8개, mock 없는 실제 API 요청, desktop/390px screenshot은 실행하지 않았다. 10초/45초/재시도 성공·입력 보존·실제 API 성공을 새로 검증한 것으로 판정하지 않는다. 운영 담당이 현재 production alias의 deployment ID/URL/source SHA 및 page/error/api 복구 구현·법적 고지 반영 증거를 제공한 후, 두 viewport 계약과 실제 성공을 검증해야 Phase 2를 완료할 수 있다.
+
+증거: `output/playwright/122/20261206-preflight/asset-evidence.json`(조회 시각·HTTP 헤더·asset 해시·실제 호출 부분), `source-evidence.json`(명령·종료 코드·GitHub 응답). JSON과 preflight 관찰의 일관성 assert는 통과했다.
+
+최종 검증: API 20 suites/217 tests 및 web 11 suites/51 tests PASS. web/API/E2E `tsc --noEmit --incremental false` 모두 exit 0. `npx turbo lint` 5/5, `npx turbo build` 3/3 성공(모두 Turbo cache). 원본 검사 로그 및 명령·종료 코드는 같은 증거 디렉터리에 보존한다. 문서·증거만 변경한 검증 작업으로 기존 Phase 1 TDD 근거를 유지한다. 운영 수용 조건은 로컬 검사 결과와 독립이며 Phase 2 완료로 표시하지 않는다.
+
+대상 subscription-error/api 테스트도 2 suites/26 tests PASS(exit 0). 최초 api 테스트 파일 경로 오기로 발생한 exit 1은 `targeted-path-error.log`에 보존했고, 실제 경로로 수정한 결과는 `targeted.log`로 구분했다. `git diff --check` 통과.
