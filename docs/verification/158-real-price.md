@@ -204,3 +204,14 @@ PLAYWRIGHT_BROWSERS_PATH=/tmp/zipath-158-browsers ZIPATH_BASE_URL=https://zipath
 ```
 
 이 명령의 URL은 production spec의 대상 제한을 유지하기 위한 것이며, 재현 소스는 페이지와 API를 모의 응답으로 대체한다. 실제 운영 결과로 기록하면 안 된다.
+
+## /code P8 진입 확인 — 미완료 (2026-12-06 KST)
+
+- 기준 소스: `8d2e577648aa4bcb600870d7c953deaed8025916`. Draft PR #164는 OPEN/Draft, 원격 head는 `fa34f2743f6a7638eb92e3861256691d3bf73ddc`, base는 `develop`이다. 기존 45초 계약 테스트·실패 증거·P7 문서는 변경하지 않았다.
+- 읽기 전용 `gh api 'repos/sj48695-labs/zipath/deployments?environment=Production&per_page=5'` 및 최신 deployment statuses 조회는 모두 exit 0. 최신 레코드는 여전히 ID `4588149208`, SHA `e42afda31ec08f5969f9796315232ec92f1b9cd9`, 생성 `2026-05-05T21:11:10Z`, status `inactive` (`2026-05-05T21:13:47Z`), URL `https://zipath-fp76nizas-sj48695s-projects.vercel.app`이다. 현재 alias와의 연결을 증명하지 않는다.
+- 최신 이슈 댓글 5개를 확인했으며 alias/SHA 소유자 증거는 없다. 12월 6일 PM 댓글도 배포 근거 확보 전 동일 pending 검증 반복을 금지한다. P7에서 실패한 인증 로그인은 반복하지 않았다.
+- `curl --max-time 20 -sS -D /tmp/158-p8-production-headers.txt -o /tmp/158-p8-production.html https://zipath-web.vercel.app/real-price` exit 0. HTTP 200, Date `Sat, 05 Dec 2026 17:53:19 GMT` (KST 12월 6일 02:53:19), ETag `d32e4a781d1d1285b47e447c3640c59f`, 11,817 bytes, `x-vercel-cache: HIT`. HTTP 응답·동일 ETag는 배포 SHA나 실제 조회 성공의 증거가 아니다.
+- **P1 Blocking:** 현재 Production alias가 기존 제품 수정(45초 timeout·오류 안내·재시도)을 포함한다는 근거 미확보. 소유자가 `zipath-web.vercel.app`에 연결된 **배포 URL·전체 Git SHA·배포/alias 연결 시각**을 제공해야 한다. 확인 후 해당 SHA의 제품 코드를 대조하고 P8 실제 조회 및 운영 페이지 mock 계약 검증을 진행한다. P5/P8은 미완료다.
+- **Skip:** 진입 조건 미충족으로 브라우저 launch·desktop/390px 운영 실조회·운영 페이지 mock/clock 계약 검사는 수행하지 않았다. 새 screenshot·실제 recovery-duration·success/empty/timeout/error·버튼 복구·재시도 증거는 없다. telemetry·신규 차트·추측성 제품 수정·배포/승격은 수행하지 않았다.
+- 소스 `SiteHeader.tsx`의 `참고용이며 법적 효력 없음` 고지를 보존했다. 이번 호출은 문서 변경만 있어 새 로직의 TDD RED/GREEN 대상이 없다. 기존 계약 검사를 재구현하거나 완화하지 않았다.
+- 요청된 최종 검증 모두 exit 0: `npm test -w @zipath/api` (20 suites / 217 tests), `npm test -w @zipath/web -- --runInBand` (11 suites / 51 tests), `npx turbo lint` (5 cached tasks), `npx turbo build` (3 cached tasks), `npm run typecheck --workspaces --if-present`, `npx tsc --noEmit -p apps/web-e2e/tsconfig.json`. 실행 로그는 `/tmp/158-p8-{api,web,lint,build,typecheck,e2e-typecheck}.log`. `git diff --check`도 통과했다. 이 결과를 운영 수용 통과로 취급하지 않는다.

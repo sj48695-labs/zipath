@@ -80,7 +80,7 @@
 - 파일·심볼: production spec의 MutationObserver, `real-price-recovery`, `recovery-duration` 및 45,000ms assertion.
 - 47초 모의 응답 실패, 100ms 정상·HTTP 오류 후 동일 URL empty 재시도 통과 증거를 보존한다. 이 검사를 재구현하거나 측정값 부재/45초 assertion을 완화하지 않는다.
 
-### Phase 8: 확인한 운영 배포의 조회 종료·재시도 검증 [P8, 미완료]
+### Phase 8 (미완료): 확인한 운영 배포의 조회 종료·재시도 검증 [P8, 미완료]
 
 - 의존성: P7 조사 완료 및 **현재 Production alias의 SHA가 기존 제품 수정(45초 timeout·오류 안내·재시도)을 포함한다는 근거 확보**. 단순 새 배포 확인만으로 진입하지 않는다. 검증 코드 커밋 `fa34f27`의 Preview 성공도 제품 운영 배포 증거가 아니다.
 - 관심사 하나·약 45 turn·변경 최대 4개: `docs/verification/158-real-price.md`, 이 plan, 옆 log, `apps/web-e2e/tests/real-price-production.spec.ts` (새 측정 결함 재현 시만).

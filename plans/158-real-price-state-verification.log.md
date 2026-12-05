@@ -132,3 +132,13 @@
 범위·최신 댓글·완료 phase·미완료 조건·파일 수·선례·검증 계획을 2회 자체 검토했다. telemetry·신규 차트·직전 월 추천·timeout 재구현·새 디자인·의존성·DB 변경은 제외한다. 공통 추출 필요가 없어 P0를 추가하지 않는다.
 
 기존 staged `output/playwright/158-review-production*` 8개는 이 plan 커밋에 섞지 않고 그대로 보존한다. 문서 커밋에는 plan과 옆 log만 `git add -f` 및 경로 한정 커밋으로 포함한다. 기록은 지우지 않는다. 이번 호출은 조사·plan 작성·plan 커밋까지만 수행하며 제품 수정·브라우저 재검증·push·Ready·merge·auto-merge·정리 절차는 실행하지 않는다.
+
+
+## /code 158 — 2026-12-06 KST: P8 진입 미충족
+
+- 기준 HEAD `8d2e577648aa4bcb600870d7c953deaed8025916`, 기존 worktree/브랜치·Draft PR #164 유지.
+- Production deployments/statuses 및 최신 PM 댓글 확인: 최신 Production은 `4588149208` / `e42afda31ec08f5969f9796315232ec92f1b9cd9` / inactive. 현재 alias 연결 SHA·제품 수정 포함 근거 없음. HTTP 200·동일 ETag로 대체하지 않음.
+- plan의 P8 진입 조건에 따라 동일 pending 브라우저 검증·인증 로그인 재시도·추측성 구현을 진행하지 않음. P5/P8 미완료 유지. 소유자에게 필요한 근거는 alias 연결 배포 URL·전체 SHA·연결 시각이며 상세 증거는 `docs/verification/158-real-price.md`의 이번 P8 절에 보존.
+- 새 로직/TDD 변경 대상 없음. 소스의 법적 고지 및 기존 45초 계약 테스트·실패 증거·P7 문서 보존.
+- 최종 검증 exit 0: API 20 suites/217 tests, web 11 suites/51 tests, turbo lint 5 cached tasks, turbo build 3 cached tasks, workspace typecheck, e2e tsc, git diff --check. 로그 `/tmp/158-p8-{api,web,lint,build,typecheck,e2e-typecheck}.log`.
+- 이 체크포인트는 진입 확인 기록이며 P8 운영 수용 완료가 아니다. 배포·push·PR 상태 변경·worktree/브랜치 정리 없음.
