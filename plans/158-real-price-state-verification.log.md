@@ -111,3 +111,24 @@
 
 - 이번 호출 최종 검증: `npm test -w @zipath/api` exit 0 (20 suites / 217 tests), `npm test -w @zipath/web -- --runInBand` exit 0 (11 suites / 51 tests). `npx turbo lint` exit 0 (5 cached tasks), `npx turbo build` exit 0 (3 cached tasks). `npm run typecheck --workspaces --if-present`, `npx tsc --noEmit -p apps/web-e2e/tsconfig.json`, `git diff --check` 모두 exit 0.
 - 로그: `/tmp/158-code-resume-{api,web,lint,build,typecheck,e2e-typecheck}-final.log`. P7은 문서·배포 식별만 수행해 새 로직/TDD RED-GREEN 대상이 없었다. 기존 상태 검증 테스트는 보존했으며 P8의 배포 조건 미충족으로 브라우저 운영 검증을 재실행하지 않았다.
+
+
+## /plan 재작성 (2026-12-06 KST)
+
+- 기준 HEAD/PR #164 head: `fa34f2743f6a7638eb92e3861256691d3bf73ddc`, working tree clean. PR OPEN/Draft, base develop. 기존 CI SUCCESS는 운영 수용 증거가 아니다.
+- 최신 본문과 전체 댓글, #157 CLOSED 및 상태 이력(조회된 close/reopen 이벤트 없음)을 확인했다. 12월 6일 댓글 https://github.com/sj48695-labs/zipath/issues/158#issuecomment-7442483897 을 우선 반영했다.
+- 변경: Production alias의 수정 포함 SHA 증명 전 P8 금지. 기존 P5의 SHA 미확정 상태 실행 허용과 P7/P8의 새 배포만으로 진입 가능 문구를 제거했다. P1~P4/P6/P7 완료와 P5 미완료를 보존하고 P5 잔여 검증을 P8로 통합했다. fa34f27의 45초 실측 수정은 완료로 명시했다.
+- 현재 호출은 문서만 변경. 운영 SHA/새 배포는 재조사하지 않았고 운영 브라우저·제품 테스트를 재실행하지 않았다. 검토 2회: 요구사항·완료 마커·파일 수, 이어서 진입 조건·실제/모의 결과 분리·실행 권한 확인.
+
+### 기존 plan에서 분리한 실행 메모 (원문)
+
+> 2026-11-14 /plan 갱신 완료 — 구현·운영 수용 완료가 아니다.
+> 판정 근거: #158 최신 상태 절과 2026-11-13 PM 댓글, #157 CLOSED, PR #163 MERGED (`8bf8c6858e1633f6ac0ee022c64dd4abab844dc8`). 기존 검증 코드는 병합됐으나 운영 pending 잔여 조건은 해소 증거가 없으므로 P5는 미완료로 보존한다. P7 식별 조사는 완료됐으며 다음 실행은 운영 배포 확인 후 P8부터 시작한다.
+> 이번 갱신 ID: `DCD9BFAC`. 기존 plan의 설계·phase는 삭제하지 않고 복원했다. 실행 기록은 옆 `.log.md`에만 추가한다.
+
+
+## 이번 plan 자체 검토와 보존 조건
+
+범위·최신 댓글·완료 phase·미완료 조건·파일 수·선례·검증 계획을 2회 자체 검토했다. telemetry·신규 차트·직전 월 추천·timeout 재구현·새 디자인·의존성·DB 변경은 제외한다. 공통 추출 필요가 없어 P0를 추가하지 않는다.
+
+기존 staged `output/playwright/158-review-production*` 8개는 이 plan 커밋에 섞지 않고 그대로 보존한다. 문서 커밋에는 plan과 옆 log만 `git add -f` 및 경로 한정 커밋으로 포함한다. 기록은 지우지 않는다. 이번 호출은 조사·plan 작성·plan 커밋까지만 수행하며 제품 수정·브라우저 재검증·push·Ready·merge·auto-merge·정리 절차는 실행하지 않는다.
