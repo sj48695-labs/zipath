@@ -1,0 +1,38 @@
+{
+  "api": {
+    "command": "npm test -w @zipath/api",
+    "exit_code": 0,
+    "log": "api.log"
+  },
+  "web": {
+    "command": "npm test -w @zipath/web -- --runInBand --watchman=false",
+    "exit_code": 0,
+    "log": "web.log"
+  },
+  "lint": {
+    "command": "npx turbo lint",
+    "exit_code": 0,
+    "log": "lint.log"
+  },
+  "build": {
+    "command": "npx turbo build",
+    "exit_code": 0,
+    "log": "build.log"
+  },
+  "typecheck": {
+    "command": "npx tsc --noEmit --incremental false -p apps/web/tsconfig.json && npx tsc --noEmit --incremental false -p apps/api/tsconfig.json && npx tsc --noEmit --incremental false -p apps/web-e2e/tsconfig.json",
+    "exit_code": 0,
+    "log": "typecheck.log"
+  },
+  "targeted": {
+    "command": "npm test -w @zipath/web -- --runInBand --watchman=false --runTestsByPath src/app/subscription/subscription-error.test.ts src/lib/__tests__/api.test.ts",
+    "exit_code": 0,
+    "log": "targeted.log"
+  },
+  "targeted_path_error": {
+    "command": "npm test -w @zipath/web -- --runInBand --watchman=false --runTestsByPath src/app/subscription/subscription-error.test.ts src/lib/api.test.ts",
+    "exit_code": 1,
+    "log": "targeted-path-error.log",
+    "reason": "Test path did not exist; corrected path passed."
+  }
+}

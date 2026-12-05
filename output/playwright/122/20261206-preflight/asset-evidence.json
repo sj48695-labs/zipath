@@ -1,0 +1,15 @@
+{
+  "observed_at_kst": "2026-12-06T02:53:20.065517+09:00",
+  "url": "https://zipath-web.vercel.app/subscription",
+  "headers": "HTTP/2 200 \naccept-ranges: bytes\naccess-control-allow-origin: *\nage: 434025\ncache-control: public, max-age=0, must-revalidate\ncontent-disposition: inline\ncontent-type: text/html; charset=utf-8\ndate: Sat, 05 Dec 2026 17:53:04 GMT\netag: \"fcfff5729fd0fe1ef6790c7defba8508\"\nserver: Vercel\nstrict-transport-security: max-age=63072000; includeSubDomains; preload\nvary: RSC, Next-Router-State-Tree, Next-Router-Prefetch\nx-matched-path: /subscription\nx-vercel-cache: HIT\nx-vercel-id: icn1::5f7n5-1796493183849-db859aa222d5\ncontent-length: 7044\n\n",
+  "asset_path": [
+    "/_next/static/chunks/app/subscription/page-5fce9b6a350a046a.js"
+  ],
+  "asset_sha256": "cd6792b1327a496e5ab1948a44d3551c80128d61ed9c2279f197f4f3b6d3fe47",
+  "notice_in_html": false,
+  "savingsMonths_in_asset": false,
+  "timeoutMs_in_asset": false,
+  "simulate_excerpt": ",a.useState)(null),[i,c]=(0,a.useState)(!1),[o,m]=(0,a.useState)(null),u=async s=>{s.preventDefault(),c(!0),m(null),d(null);try{let s=await (0,l.a8)(\"/subscription/simulate\",{method:\"POST\",body:JSON.stringify({age:Number(e.age),income:Number(e.income),homelessMonths:Number(e.homelessMonths),dependents:e.dependents?Number(e.dependents):0,isMarried:e.isMarried,isFirstHome:e.isFirstHome})});d(s)}catch(e){e instanceof l.MS?m(e.message):m(\"서버에 연결할 수 없습니다. 잠시 후 다시 시도해주세요.\")}finally{c(!1)}};return(0,r.jsxs)(\"div\",{className:\"min-h-screen\",children:[(0",
+  "current_alias_source_sha": null,
+  "current_alias_deployment_id": null
+}

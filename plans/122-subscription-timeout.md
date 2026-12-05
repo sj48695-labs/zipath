@@ -44,7 +44,7 @@
 
 ### Phase 2 (미완료): 운영 배포 식별 후 정상·지연·실패·복구 증거 기록
 
-- 기존 운영 검증은 BLOCKED이며 이번 /plan에서는 운영 상태를 새로 검증하지 않았다. 기존 증거를 보존하고 현재 배포 신원을 먼저 확인한다. 과거 차단을 현재 실패로 단정하지 않고, 새 증거가 확보되면 아래 순서로 재평가한다.
+- 2026-12-06 승인된 /code에서 새 preflight를 수행했다. 현재 alias source SHA/deployment ID는 미확인이고 운영 asset의 simulate 호출에 timeout 옵션·청약통장 필드가 없으며 HTML 필수 고지도 확인되지 않아 **BLOCKED: 운영 배포 SHA 확인/복구 필요**를 유지한다. 상세 증거와 실행 결과는 검증 문서와 옆 log에 보존한다. 배포 신원·구현 반영을 확인한 뒤 아래 남은 운영 검증을 재개한다.
 
 - 의존: Phase 1. 파일: `docs/verification/122-subscription-timeout.md` 1개 + plan 완료 표기·옆 log. 한 관심사이며 약 45 turn 안에 검증→기록→커밋한다. 필요한 배포 증거가 없으면 그 이유를 기록하고 미완료로 유지한다.
 - 선례: 현재 검증 문서, 위 복구 spec의 `capture`/`expectSuccess`, workflow의 SHA 기록 형식. 제품 코드는 읽기 참고만 한다.

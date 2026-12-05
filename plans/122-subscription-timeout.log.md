@@ -128,3 +128,13 @@ preflight 실패로 계획의 중단 조건을 적용했다. 운영 8개 계약�
 
 
 자체 검토 2회 완료: 최신 본문·12월 1일 댓글, 완료 phase 보존, develop과 제품/spec 동일성, 파일 수·심볼·선례, 배포 preflight 선행, mock/실제 성공 구분, 실패한 rebase와 다른 후속 경로, local/origin/Draft 종료 조건을 확인했다. 이번 변경은 문서뿐이므로 제품 테스트는 실행하지 않는다.
+
+
+## 2026-12-06 /code 122 재개
+
+- 시작 HEAD `d747fde`, staged/unstaged 잔여 없음. P1 완료 구현·증거를 보존하고 미완료 P2 preflight부터 수행했다. 제품 코드 변경 없는 검증 범위로 새로운 RED/GREEN 구현 사이클을 만들지 않았다.
+- code·ponytail(full)·ui-design(match) 스킬을 읽었다. 하위 에이전트·simplify·브랜치 마무리 절차는 호출하지 않았다.
+- 새 HTTP/asset/GitHub 증거를 `output/playwright/122/20261206-preflight/`에 저장했다. 운영 SHA 미확인·구버전 제출 호출·고지 미확인으로 preflight 중단 조건에 해당한다. P2 미완료 유지, 운영 브라우저/실제 API 장시간 요청 반복 없음.
+- 운영 담당 후속 조건 및 현재 미완료 판정을 plan에 반영했다. 이전 실행 기록·artifact는 삭제하지 않았다.
+- API 20 suites/217 tests, web 11 suites/51 tests, web/API/E2E typecheck, lint 5 tasks/build 3 tasks(캐시) 모두 exit 0. 원본 로그와 checks.json을 증거 경로에 보존한다.
+- 대상 테스트 최초 호출은 존재하지 않는 `src/lib/api.test.ts` 경로로 실패(exit 1). 실제 `src/lib/__tests__/api.test.ts` 경로로 수정한 대상 2 suites/26 tests는 PASS(exit 0). 실패 로그를 별도 보존했다. `git diff --check` 통과.
